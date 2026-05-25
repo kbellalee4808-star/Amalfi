@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>살레르노 출발: 아말피 & 포지타노 노마드 투어 일정</title>
+    <style>
+        /* 깔끔한 고딕체 폰트 적용 (Noto Sans KR) */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background-color: #FAFAFA; /* 전체 배경: 깨끗한 화이트톤 */
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .hero {
+            background-color: #F5F0E6; /* 헤더 배경: 차분한 베이지톤 */
+            padding: 70px 20px;
+            padding-top: calc(70px + env(safe-area-inset-top));
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4A4036;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 16px;
+            color: #665D53;
+            margin-top: 0;
+            font-weight: 400;
+        }
+        .section {
+            padding: 50px 30px;
+            padding-left: max(30px, env(safe-area-inset-left));
+            padding-right: max(30px, env(safe-area-inset-right));
+            border-bottom: 1px solid #F0F0F0;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4A4036;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+        /* 제목 앞 베이지색 포인트 라인 */
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background-color: #C8B8A6;
+            margin-right: 12px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        .timeline {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        .timeline th, .timeline td {
+            border-bottom: 1px solid #F0F0F0;
+            padding: 18px 12px;
+            text-align: left;
+        }
+        .timeline th {
+            background-color: #FDFBF7;
+            font-weight: 500;
+            color: #665D53;
+        }
+        .timeline td.time {
+            font-weight: 700;
+            color: #8C7A6B;
+            width: 130px;
+            white-space: nowrap;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 35px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 16px 32px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        /* 메인 버튼 스타일 */
+        .btn-primary {
+            background-color: #8C7A6B;
+            color: #FFFFFF;
+            border: 1px solid #8C7A6B;
+        }
+        .btn-primary:hover {
+            background-color: #726255;
+        }
+        /* 서브 버튼 스타일 */
+        .btn-secondary {
+            background-color: #FFFFFF;
+            color: #8C7A6B;
+            border: 1px solid #8C7A6B;
+        }
+        .btn-secondary:hover {
+            background-color: #FDFBF7;
+        }
+        .checklist {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            font-size: 15px;
+        }
+        .checklist li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            color: #444444;
+        }
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #C8B8A6;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .tel-link {
+            color: #8C7A6B;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid #C8B8A6;
+            padding: 2px 0;
+            display: inline-block;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            padding-bottom: calc(40px + env(safe-area-inset-bottom));
+            background-color: #FDFBF7;
+            color: #999999;
+            font-size: 13px;
+        }
+
+        /* ===== 모바일 반응형 (320px ~ 520px) ===== */
+        @media (max-width: 520px) {
+            .hero {
+                padding: 48px 20px;
+                padding-top: calc(48px + env(safe-area-inset-top));
+            }
+            .hero h1 {
+                font-size: 23px;
+            }
+            .hero p {
+                font-size: 14px;
+            }
+            .section {
+                padding: 36px 20px;
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+            }
+            .section-title {
+                font-size: 19px;
+                margin-bottom: 20px;
+            }
+            .section-title::before {
+                height: 19px;
+            }
+            .section p {
+                font-size: 14px;
+            }
+
+            /* 타임라인 표 → 카드형으로 전환 */
+            .timeline thead {
+                display: none;
+            }
+            .timeline, .timeline tbody, .timeline tr, .timeline td {
+                display: block;
+                width: 100%;
+            }
+            .timeline tr {
+                border: 1px solid #F0F0F0;
+                border-radius: 12px;
+                padding: 16px;
+                margin-bottom: 14px;
+                background-color: #FFFFFF;
+            }
+            .timeline td {
+                border-bottom: none;
+                padding: 0;
+            }
+            .timeline td.time {
+                width: auto;
+                font-size: 13px;
+                font-weight: 700;
+                color: #FFFFFF;
+                background-color: #8C7A6B;
+                display: inline-block;
+                padding: 5px 14px;
+                border-radius: 20px;
+                margin-bottom: 12px;
+            }
+            .timeline td:nth-child(2) {
+                font-weight: 700;
+                font-size: 16px;
+                color: #4A4036;
+                margin-bottom: 6px;
+            }
+            .timeline td:nth-child(3) {
+                font-size: 14px;
+                color: #665D53;
+                line-height: 1.55;
+            }
+
+            /* 버튼 풀 너비 + 터치 영역 확보 */
+            .btn-container {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 28px;
+            }
+            .btn {
+                width: 100%;
+                padding: 14px 24px;
+                font-size: 15px;
+            }
+
+            .checklist {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>남부 이탈리아 워케이션 투어</h1>
+            <p>살레르노 기항지에서 만나는 8시간의 완벽한 자유</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">투어 핵심 컨셉</div>
+            <p>관광객 인파에 휩쓸려 명소를 찍고 도는 바쁜 일정은 과감히 배제합니다. 크루즈 하선 후 주어지는 황금 같은 시간을 활용하여, <strong>자유롭게 일하고 휴식하는 워케이션(Workation)</strong>의 본질에 집중합니다. 크루즈 멤버십 비즈니스의 새로운 영감을 깨워줄 최적의 동선입니다.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">타임라인 (Timeline)</div>
+            <table class="timeline">
+                <thead>
+                    <tr>
+                        <th>시간</th>
+                        <th>일정</th>
+                        <th>세부 내용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time">08:30</td>
+                        <td>살레르노 하선</td>
+                        <td>크루즈 하선 후 꼰꼬르디아(Concordia) 페리 탑승장으로 도보 이동</td>
+                    </tr>
+                    <tr>
+                        <td class="time">09:00 - 10:10</td>
+                        <td>살레르노 ➔ 포지타노</td>
+                        <td>교통체증 없는 페리 바닷길 이용. 갑판에서 해안 절경 감상</td>
+                    </tr>
+                    <tr>
+                        <td class="time">10:30 - 14:00</td>
+                        <td>다 아돌포 런치 & 휴식</td>
+                        <td>전용 보트로 프라이빗 해변 직행. 선베드에서 해산물 요리 및 영감의 시간</td>
+                    </tr>
+                    <tr>
+                        <td class="time">14:00 - 14:20</td>
+                        <td>포지타노 ➔ 아말피</td>
+                        <td>포지타노에서 짧게 페리를 타고 이웃 도시 아말피로 이동</td>
+                    </tr>
+                    <tr>
+                        <td class="time">14:20 - 15:30</td>
+                        <td>아말피 로컬 카페</td>
+                        <td>광장 카페에 자리 잡고 커피를 마시며 비즈니스 아이디어 정리</td>
+                    </tr>
+                    <tr>
+                        <td class="time">15:30 - 16:10</td>
+                        <td>아말피 ➔ 살레르노</td>
+                        <td>크루즈 정박지로 복귀 (오후 5시 귀선 목표)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">페리 승선권 사전 예약</div>
+            <p>기항지에서의 쾌적한 이동을 위해 반드시 <strong>온라인 사전 예매</strong>가 필요합니다. e-티켓을 발급받아 탑승 수속 시간을 단축하세요.</p>
+            <div class="btn-container">
+                <a href="https://www.ferryhopper.com/" target="_blank" rel="noopener" class="btn btn-primary">페리호퍼 예약하기</a>
+                <a href="https://www.travelmar.it/" target="_blank" rel="noopener" class="btn btn-secondary">트래블마르 공식 예매</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">체크리스트 및 유의사항</div>
+            <ul class="checklist">
+                <li><strong>예약 1순위:</strong> 다 아돌포(Da Adolfo) 런치 및 선베드 전화 예약 <a href="tel:+39089875022" class="tel-link">+39 089 875022</a></li>
+                <li><strong>필수 지참:</strong> 남부의 강한 햇살을 피할 선글라스, 비즈니스 영감을 바로 기록할 태블릿 또는 노트</li>
+                <li><strong>마인드셋:</strong> 타이트한 관광이 아닌, 온전한 자유와 여유를 만끽하는 것이 이 일정의 최우선 목표입니다.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            © Nomad Workation. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
